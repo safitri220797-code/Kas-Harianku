@@ -1,110 +1,37 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7c8d8">
-<meta name="description" content="Catatan keuangan harian KAS HARIANKU">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>KAS HARIANKU</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6b5d1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><meta name="description" content="Catatan keuangan harian KAS HARIANKU"><title>KAS HARIANKU</title>
 <style>
-:root{--pink:#f7c8d8;--pink2:#fde8ef;--deep:#b85d7d;--ink:#493640;--muted:#947d86;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:#fff8fa;color:var(--ink);font-family:'Trebuchet MS',Arial,sans-serif}
-header{padding:26px 20px 22px;background:linear-gradient(135deg,#f9d4e0,#fcebf1);border-radius:0 0 28px 28px}
-h1{margin:0;font-family:'Brush Script MT','Segoe Script',cursive;font-size:34px;font-weight:700;letter-spacing:.2px;color:#a83e68}header p{margin:6px 0 0;color:#805969;font-size:13px}
-main{max-width:650px;margin:auto;padding:16px}
-.card{background:white;border:1px solid #f5e2e9;border-radius:20px;padding:16px;margin:0 0 14px;box-shadow:0 5px 18px #8e52600d}
-.balance{background:linear-gradient(135deg,#fff,#fff0f5)}.label{font-size:12px;color:var(--muted)}.amount{font-size:29px;font-weight:700;margin:7px 0 12px}
-button{border:0;border-radius:13px;padding:12px 14px;font-weight:700;font-size:14px;cursor:pointer}
-.primary{background:var(--deep);color:white}.soft{background:var(--pink2);color:#9d4f6c}.danger{background:#fff0f0;color:#b64e58}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}
-input,textarea{width:100%;padding:12px;border:1px solid #ead6de;border-radius:12px;font:inherit;color:var(--ink);background:#fff}
-textarea{resize:vertical;min-height:42px}.field{margin:10px 0}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px}
-h2{font-family:'Brush Script MT','Segoe Script',cursive;font-size:23px;font-weight:700;color:#a83e68;margin:0 0 12px}.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}
-.tx{border-top:1px solid #f3e7ec;padding:12px 0;display:flex;gap:10px;align-items:center}.tx:first-child{border-top:0}
-.txinfo{flex:1;min-width:0}.txinfo strong{display:block;font-size:14px;overflow-wrap:anywhere}.txinfo small{color:var(--muted)}
-.income{color:#27845c}.expense{color:#bd5570}.txactions{display:flex;gap:5px}.txactions button{padding:8px 10px;font-size:12px}
-.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:13px}
-.note{font-size:11px;color:var(--muted);line-height:1.5}.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px}.summary .card{margin:0;padding:14px}.summary .amount{font-size:18px;margin:6px 0 0}.summary .label{font-size:11px}
-.hidden{display:none!important}
-footer{text-align:center;color:#a78d97;font-size:11px;padding:10px 0 28px}
-</style>
-</head>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--pink:#f7a9cb;--pink2:#ffe5f0;--pink3:#fff4f8;--deep:#c52d79;--ink:#59203f;--muted:#9c7188;--green:#70bd83;--line:#f4c5da}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(180deg,#ffe4f0 0,#fff7fb 45%,#fff0f7 100%);color:var(--ink);font-family:Nunito,'Trebuchet MS',sans-serif;padding-bottom:94px}
+header{position:relative;overflow:hidden;text-align:center;padding:25px 16px 20px;background:linear-gradient(135deg,#f8b9d5,#ffe8f2 65%,#f7c4dc);border-bottom:4px dashed #f5a5ca;border-radius:0 0 34px 34px;box-shadow:0 5px 16px #b34d7b18}
+header:before,header:after{content:'🎀';position:absolute;font-size:43px;opacity:.75;top:17px}header:before{left:12px;transform:rotate(-18deg)}header:after{right:14px;transform:rotate(18deg)}h1{margin:0;font-family:Pacifico,cursive;font-size:clamp(30px,8vw,43px);font-weight:400;color:#c32675;text-shadow:1px 2px #fff}header p{margin:8px 0 0;font-family:Pacifico,cursive;color:#7d3157;font-size:14px}header .hearts{margin-top:7px;color:#df5b9b;letter-spacing:8px}
+main{max-width:720px;margin:auto;padding:15px 13px}.card{background:#fffafd;border:2px solid #f4c2d9;border-radius:24px;padding:16px;margin:0 0 13px;box-shadow:0 5px 0 #f6d5e5,0 8px 18px #a64b7010}.balance{text-align:center;background:linear-gradient(135deg,#fffafd,#ffe8f2);border:3px dashed #efa1c5;padding:17px}.label{font-size:12px;font-weight:900;letter-spacing:.7px;color:#9c6380}.amount{font-size:clamp(25px,7vw,36px);font-weight:900;margin:5px 0 12px;color:#bd2670}.balance .amount{font-size:clamp(32px,8vw,43px)}button{border:0;border-radius:16px;padding:12px 14px;font:800 14px Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #e8c2d5;transition:transform .12s}button:active{transform:translateY(2px);box-shadow:0 1px 0 #e8c2d5}.primary{background:linear-gradient(135deg,#f17db4,#d93487);color:white}.soft{background:#ffe3ef;color:#a83b70}.danger{background:#ffe8e9;color:#b23c5a}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}.summary .card{margin:0;padding:14px 10px;text-align:center}.summary .amount{font-size:clamp(17px,4.5vw,23px);margin:5px 0 0}.income{color:#319665}.expense{color:#c43e7b}.bigadd{width:100%;font-family:Pacifico,cursive;font-size:21px;padding:14px;border-radius:30px;margin:1px 0 15px;background:linear-gradient(135deg,#f27bb6,#d92e83);color:white;box-shadow:0 5px 0 #bd397c}.section-title{font-family:Pacifico,cursive;font-size:23px;font-weight:400;color:#a92c69;margin:0 0 12px}.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1}input{width:100%;padding:12px;border:1.5px solid #efc7d9;border-radius:13px;font:600 14px Nunito,sans-serif;color:var(--ink);background:white}.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin:0 0 6px}.hidden{display:none!important}.tablewrap{overflow-x:auto;border:1px solid #f2c1d9;border-radius:16px}table{width:100%;border-collapse:collapse;min-width:590px;font-size:12px}th{background:#ee78b0;color:white;padding:11px 8px;font-family:Pacifico,cursive;font-size:15px;font-weight:400}td{padding:10px 8px;border-bottom:1px solid #f5d5e4;text-align:center}td:nth-child(2){text-align:left;font-weight:800}tr:nth-child(even) td{background:#fff2f8}.actions{white-space:nowrap}.actions button{padding:6px 8px;margin:1px;font-size:11px}.empty{text-align:center;color:var(--muted);padding:22px 8px;font-size:13px}.note{font-size:11px;color:var(--muted);line-height:1.5}.bottomnav{position:fixed;z-index:5;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#fff8fc;border-top:3px solid #f2b3d0;box-shadow:0 -5px 18px #9e47721c}.bottomnav button{background:transparent;box-shadow:none;color:#8b4167;padding:6px 2px;font-size:11px;border-radius:15px}.bottomnav button span{display:block;font-size:22px;margin-bottom:2px}.bottomnav button.active{background:#ffe0ed;color:#c32675}.pill{display:inline-block;background:#ffe5f0;border-radius:20px;padding:5px 10px;font-size:11px;color:#9b4770;font-weight:800}footer{text-align:center;color:#b1849b;font-size:11px;padding:10px 0 18px}
+@media(max-width:390px){main{padding:12px 9px}.card{padding:13px}.summary{gap:7px}}
+</style></head>
 <body>
-<header><h1>🌸 KAS HARIANKU</h1><p>Catatan keuangan harian yang sederhana</p></header>
+<header><h1>🌸 Kas Harianku</h1><p>Catat · Kelola · Pantau Saldo</p><div class="hearts">♡ ♥ ♡ ♥ ♡</div></header>
 <main>
-<section class="card balance">
- <div class="label">SALDO SAAT INI</div><div class="amount" id="balance">Rp0</div>
- <div class="row"><button class="soft" id="editOpening">Edit saldo awal</button><button class="soft" id="export">Ekspor Excel</button></div>
- <p class="note" id="openingInfo"></p>
+<section id="home">
+ <section class="card balance"><div class="label">💗 SALDO SAAT INI 💗</div><div class="amount" id="balance">Rp0</div><div class="row"><button class="soft" id="editOpening">Edit saldo awal</button><button class="soft" id="export">📗 Ekspor Excel</button></div><p class="note" id="openingInfo"></p></section>
+ <section class="summary"><div class="card"><div class="label">⬆ TOTAL UANG MASUK</div><div class="amount income" id="incomeTotal">Rp0</div></div><div class="card"><div class="label">⬇ TOTAL UANG KELUAR</div><div class="amount expense" id="expenseTotal">Rp0</div></div></section>
+ <button class="bigadd" id="showForm">＋ Tambah Transaksi</button>
+ <section class="card" id="formCard"><h2 class="section-title" id="formTitle">Tambah transaksi 🌷</h2><div class="tabs"><button class="primary" id="incomeTab">Uang masuk</button><button class="soft" id="expenseTab">Uang keluar</button></div>
+ <form id="form"><div class="field"><label for="date">Tanggal</label><input id="date" type="date" required></div><div class="field"><label for="desc">Keterangan</label><input id="desc" maxlength="100" placeholder="Contoh: belanja kebutuhan" required></div><div class="field"><label for="value">Nominal (Rp)</label><input id="value" type="number" min="1" step="1" inputmode="numeric" placeholder="0" required></div><div class="row"><button class="primary" type="submit" id="saveBtn">Simpan transaksi</button><button class="soft hidden" type="button" id="cancelEdit">Batal edit</button></div></form></section>
+ <section class="card"><h2 class="section-title">♡ Riwayat transaksi</h2><div class="field"><label for="filterDate">Lihat tanggal (kosongkan untuk semua)</label><input type="date" id="filterDate"></div><div id="history"></div></section>
 </section>
-<section class="summary"><div class="card"><div class="label">TOTAL UANG MASUK</div><div class="amount income" id="incomeTotal">Rp0</div></div><div class="card"><div class="label">TOTAL UANG KELUAR</div><div class="amount expense" id="expenseTotal">Rp0</div></div></section>
-<section class="card">
- <h2 id="formTitle">Tambah transaksi</h2>
- <div class="tabs"><button class="primary" id="incomeTab">Uang masuk</button><button class="soft" id="expenseTab">Uang keluar</button></div>
- <form id="form">
-  <div class="field"><label for="date">Tanggal</label><input id="date" type="date" required></div>
-  <div class="field"><label for="desc">Keterangan</label><input id="desc" maxlength="100" placeholder="Contoh: pembayaran / belanja" required></div>
-  <div class="field"><label for="value">Nominal (Rp)</label><input id="value" type="number" min="1" step="1" inputmode="numeric" placeholder="0" required></div>
-  <div class="row"><button class="primary" type="submit" id="saveBtn">Simpan transaksi</button><button class="soft hidden" type="button" id="cancelEdit">Batal edit</button></div>
- </form>
-</section>
-<section class="card">
- <h2>Riwayat transaksi</h2>
- <div class="field"><label for="filterDate">Lihat tanggal (kosongkan untuk semua)</label><input type="date" id="filterDate"></div>
- <div id="history"></div>
-</section>
-<p class="note">Data disimpan di penyimpanan browser pada perangkat ini. Jangan hapus data aplikasi/browser jika ingin mempertahankan catatan. Ekspor secara berkala sebagai cadangan.</p>
-<footer>KAS HARIANKU · Pink Pastel</footer>
+<section class="card hidden" id="reports"><h2 class="section-title">♡ Laporan Kas</h2><p>Total uang masuk</p><h2 class="income" id="reportIn">Rp0</h2><p>Total uang keluar</p><h2 class="expense" id="reportOut">Rp0</h2><p>Saldo saat ini</p><h2 id="reportBalance">Rp0</h2><p class="note">Laporan dihitung otomatis dari seluruh transaksi yang tersimpan.</p></section>
+<section class="card hidden" id="settings"><h2 class="section-title">♡ Pengaturan</h2><p>Atur saldo awal kas dan simpan cadangan data secara berkala melalui tombol Ekspor Excel di Beranda.</p><button class="soft" id="settingsOpening">Ubah saldo awal</button></section>
+<p class="note">Data tersimpan di browser pada perangkat ini. Jangan hapus data aplikasi/browser jika ingin mempertahankan catatan. Ekspor secara berkala sebagai cadangan.</p><footer>KAS HARIANKU · dibuat dengan ♡ pink pastel</footer>
 </main>
+<nav class="bottomnav"><button class="active" data-page="home"><span>🏠</span>Beranda</button><button data-page="historyPage"><span>▤</span>Riwayat</button><button data-page="reports"><span>▥</span>Laporan</button><button data-page="settings"><span>⚙️</span>Pengaturan</button></nav>
 <script>
-(()=>{
-const KEY='kas_harianku_v1';
-let data; try{data=JSON.parse(localStorage.getItem(KEY))||{opening:0,items:[]}}catch(e){data={opening:0,items:[]}}
-let type='in',editing=null;
-const $=id=>document.getElementById(id);
-const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
-const today=()=>new Date().toLocaleDateString('en-CA');
-$('date').value=today();
-function persist(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-function total(){return data.opening+data.items.reduce((s,x)=>s+(x.type==='in'?1:-1)*Number(x.value),0)}
-function render(){
- $('balance').textContent=rupiah(total());$('openingInfo').textContent='Saldo awal: '+rupiah(data.opening);$('incomeTotal').textContent=rupiah(data.items.filter(x=>x.type==='in').reduce((s,x)=>s+Number(x.value),0));$('expenseTotal').textContent=rupiah(data.items.filter(x=>x.type==='out').reduce((s,x)=>s+Number(x.value),0));
- const filter=$('filterDate').value;
- const arr=[...data.items].filter(x=>!filter||x.date===filter).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
- $('history').innerHTML='';
- if(!arr.length){$('history').innerHTML='<div class="empty">Belum ada transaksi.</div>';return}
- arr.forEach(x=>{
-  const el=document.createElement('div');el.className='tx';
-  const info=document.createElement('div');info.className='txinfo';
-  const title=document.createElement('strong');title.textContent=x.desc;
-  const meta=document.createElement('small');meta.textContent=x.date.split('-').reverse().join('/')+' · '+(x.type==='in'?'Uang masuk':'Uang keluar');
-  info.append(title,meta);
-  const val=document.createElement('strong');val.className=x.type==='in'?'income':'expense';val.textContent=(x.type==='in'?'+':'−')+rupiah(x.value);
-  const actions=document.createElement('div');actions.className='txactions';
-  const edit=document.createElement('button');edit.className='soft';edit.textContent='Edit';edit.onclick=()=>startEdit(x.id);
-  const del=document.createElement('button');del.className='danger';del.textContent='Hapus';del.onclick=()=>{if(confirm('Hapus transaksi ini?')){data.items=data.items.filter(y=>y.id!==x.id);if(editing===x.id)resetForm();persist()}};
-  actions.append(edit,del);el.append(info,val,actions);$('history').append(el);
- });
-}
-function setType(t){type=t;$('incomeTab').className=t==='in'?'primary':'soft';$('expenseTab').className=t==='out'?'primary':'soft'}
-function resetForm(){editing=null;$('form').reset();$('date').value=today();$('formTitle').textContent='Tambah transaksi';$('saveBtn').textContent='Simpan transaksi';$('cancelEdit').classList.add('hidden');setType('in')}
-function startEdit(id){const x=data.items.find(y=>y.id===id);if(!x)return;editing=id;setType(x.type);$('date').value=x.date;$('desc').value=x.desc;$('value').value=x.value;$('formTitle').textContent='Edit transaksi';$('saveBtn').textContent='Simpan perubahan';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}
-$('incomeTab').onclick=()=>setType('in');$('expenseTab').onclick=()=>setType('out');$('cancelEdit').onclick=resetForm;
-$('form').onsubmit=e=>{e.preventDefault();const item={id:editing||Date.now(),type,date:$('date').value,desc:$('desc').value.trim(),value:Number($('value').value)};if(!item.desc||!item.date||!Number.isFinite(item.value)||item.value<=0)return alert('Periksa tanggal, keterangan, dan nominal.');if(editing){data.items=data.items.map(x=>x.id===editing?item:x)}else data.items.push(item);resetForm();persist()};
-$('editOpening').onclick=()=>{const v=prompt('Masukkan saldo awal (Rp):',String(data.opening));if(v===null)return;const n=Number(v);if(!Number.isFinite(n)||n<0)return alert('Saldo harus berupa angka 0 atau lebih.');data.opening=n;persist()};
-$('filterDate').onchange=render;
-$('export').onclick=()=>{
- const rows=[['Tanggal','Keterangan','Uang Masuk','Uang Keluar','Saldo berjalan']];
- let running=data.opening;
- const sorted=[...data.items].sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);
- sorted.forEach(x=>{if(x.type==='in')running+=Number(x.value);else running-=Number(x.value);rows.push([x.date,x.desc,x.type==='in'?x.value:'',x.type==='out'?x.value:'',running])});
- rows.push([],['Saldo awal',data.opening],['Total uang masuk',data.items.filter(x=>x.type==='in').reduce((s,x)=>s+Number(x.value),0)],['Total uang keluar',data.items.filter(x=>x.type==='out').reduce((s,x)=>s+Number(x.value),0)],['Saldo akhir',total()]);
- const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
- const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Kas-Harianku.csv';a.click();URL.revokeObjectURL(url);
-};
-render();
-if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
-})();
-</script>
-</body></html>
+(()=>{const KEY='kas_harianku_v1';let data;try{data=JSON.parse(localStorage.getItem(KEY))||{opening:0,items:[]}}catch(e){data={opening:0,items:[]}}if(!Array.isArray(data.items))data.items=[];let type='in',editing=null;const $=id=>document.getElementById(id);const rupiah=n=>'Rp '+Number(n||0).toLocaleString('id-ID');const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};$('date').value=today();
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data));render()}catch(e){alert('Penyimpanan penuh. Ekspor data sebagai cadangan.')}}function total(){return data.opening+data.items.reduce((s,x)=>s+(x.type==='in'?1:-1)*Number(x.value),0)}function setPage(p){['home','reports','settings'].forEach(id=>$(id).classList.toggle('hidden',id!==p));if(p==='historyPage'){$('home').classList.remove('hidden');$('filterDate').focus();$('history').scrollIntoView({behavior:'smooth'})}document.querySelectorAll('.bottomnav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p))}
+function render(){$('balance').textContent=rupiah(total());$('openingInfo').textContent='Saldo awal: '+rupiah(data.opening);const ins=data.items.filter(x=>x.type==='in').reduce((s,x)=>s+Number(x.value),0),outs=data.items.filter(x=>x.type==='out').reduce((s,x)=>s+Number(x.value),0);$('incomeTotal').textContent=rupiah(ins);$('expenseTotal').textContent=rupiah(outs);$('reportIn').textContent=rupiah(ins);$('reportOut').textContent=rupiah(outs);$('reportBalance').textContent=rupiah(total());const f=$('filterDate').value,arr=[...data.items].filter(x=>!f||x.date===f).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);$('history').innerHTML='';if(!arr.length){$('history').innerHTML='<div class="empty">🌸 Belum ada transaksi. Yuk, tambah transaksi pertamamu!</div>';return}const wrap=document.createElement('div');wrap.className='tablewrap';const table=document.createElement('table');table.innerHTML='<thead><tr><th>Tgl</th><th>Keterangan</th><th>Debit</th><th>Kredit</th><th>Saldo</th><th>Aksi</th></tr></thead>';const tbody=document.createElement('tbody');const chronological=[...data.items].sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id);let running=data.opening;const balances={};chronological.forEach(x=>{running+=(x.type==='in'?1:-1)*Number(x.value);balances[x.id]=running});arr.forEach(x=>{const tr=document.createElement('tr');const vals=[x.date.split('-').reverse().join('/'),x.desc,x.type==='in'?rupiah(x.value):'–',x.type==='out'?rupiah(x.value):'–',rupiah(balances[x.id])];vals.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===2&&x.type==='in')td.className='income';if(i===3&&x.type==='out')td.className='expense';tr.append(td)});const td=document.createElement('td');td.className='actions';const edit=document.createElement('button');edit.className='soft';edit.textContent='✎';edit.setAttribute('aria-label','Edit');edit.onclick=()=>startEdit(x.id);const del=document.createElement('button');del.className='danger';del.textContent='♜';del.setAttribute('aria-label','Hapus');del.onclick=()=>{if(confirm('Hapus transaksi ini?')){data.items=data.items.filter(y=>y.id!==x.id);if(editing===x.id)resetForm();persist()}};td.append(edit,del);tr.append(td);tbody.append(tr)});table.append(tbody);wrap.append(table);$('history').append(wrap)}
+function setType(t){type=t;$('incomeTab').className=t==='in'?'primary':'soft';$('expenseTab').className=t==='out'?'primary':'soft'}function resetForm(){editing=null;$('form').reset();$('date').value=today();$('formTitle').textContent='Tambah transaksi 🌷';$('saveBtn').textContent='Simpan transaksi';$('cancelEdit').classList.add('hidden');setType('in')}function startEdit(id){const x=data.items.find(y=>y.id===id);if(!x)return;editing=id;setType(x.type);$('date').value=x.date;$('desc').value=x.desc;$('value').value=x.value;$('formTitle').textContent='Edit transaksi';$('saveBtn').textContent='Simpan perubahan';$('cancelEdit').classList.remove('hidden');setPage('home');$('formCard').scrollIntoView({behavior:'smooth'})}
+$('incomeTab').onclick=()=>setType('in');$('expenseTab').onclick=()=>setType('out');$('cancelEdit').onclick=resetForm;$('showForm').onclick=()=>$('formCard').scrollIntoView({behavior:'smooth'});$('form').onsubmit=e=>{e.preventDefault();const item={id:editing||Date.now(),type,date:$('date').value,desc:$('desc').value.trim(),value:Number($('value').value)};if(!item.desc||!item.date||!Number.isFinite(item.value)||item.value<=0)return alert('Periksa tanggal, keterangan, dan nominal.');if(editing)data.items=data.items.map(x=>x.id===editing?item:x);else data.items.push(item);resetForm();persist()};function editOpening(){const v=prompt('Masukkan saldo awal (Rp):',String(data.opening));if(v===null)return;const n=Number(v);if(!Number.isSafeInteger(n)||n<0)return alert('Saldo harus berupa angka bulat 0 atau lebih.');data.opening=n;persist()}$('editOpening').onclick=editOpening;$('settingsOpening').onclick=editOpening;$('filterDate').onchange=render;
+$('export').onclick=()=>{const rows=[['Tanggal','Keterangan','Uang Masuk','Uang Keluar','Saldo berjalan']];let running=data.opening;[...data.items].sort((a,b)=>a.date.localeCompare(b.date)||a.id-b.id).forEach(x=>{running+=(x.type==='in'?1:-1)*Number(x.value);rows.push([x.date,x.desc,x.type==='in'?x.value:'',x.type==='out'?x.value:'',running])});rows.push([],['Saldo awal',data.opening],['Total uang masuk',data.items.filter(x=>x.type==='in').reduce((s,x)=>s+Number(x.value),0)],['Total uang keluar',data.items.filter(x=>x.type==='out').reduce((s,x)=>s+Number(x.value),0)],['Saldo akhir',total()]);const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Kas-Harianku.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};document.querySelectorAll('.bottomnav button').forEach(b=>b.onclick=()=>setPage(b.dataset.page));render();})();
+</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script></body></html>
